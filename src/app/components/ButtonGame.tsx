@@ -6,7 +6,7 @@ const companies = [
     "Azumo", "Sift", "Django", "Appstem", "Qualia",
     "Evisort", "Vention", "Nuro", "Turing", "Zinrelo",
     "Workato", "Nexrage", "Mongo", "Okta", "Twilio",
-    "Atlassian", "Ansys", "Fleetcor"
+    "Atlassian", "Ansys", "Fleetcor", "Niantic"
 ];
 
 export default function ButtonGame({ pokemonNames }: { pokemonNames: string[] }) {
@@ -19,21 +19,34 @@ export default function ButtonGame({ pokemonNames }: { pokemonNames: string[] })
 
     useEffect(() => {
         const newQuestions: { name: string; answer: 'pokemon' | 'software' }[] = [];
-
+        const seen = new Set<string>();
+    
         for (let i = 0; i < 10; i++) {
+            let name: string;
+            let answer: 'pokemon' | 'software';
+    
             if (Math.random() < 0.5) {
-                // Show a Pokémon
-                const randPokemon = pokemonNames[Math.floor(Math.random() * pokemonNames.length)];
-                newQuestions.push({ name: randPokemon, answer: 'pokemon' });
+                answer = 'pokemon';
+    
+                do {
+                    name = pokemonNames[Math.floor(Math.random() * pokemonNames.length)];
+                } while (seen.has(name));
+    
             } else {
-                // Show a software company
-                const randCompany = companies[Math.floor(Math.random() * companies.length)];
-                newQuestions.push({ name: randCompany, answer: 'software' });
+                answer = 'software';
+    
+                do {
+                    name = companies[Math.floor(Math.random() * companies.length)];
+                } while (seen.has(name));
             }
+    
+            seen.add(name);
+            newQuestions.push({ name, answer });
         }
-
+    
         setQuestions(newQuestions);
-    }, [pokemonNames]);
+    }, [pokemonNames, companies]);
+    
 
     const handleGuess = (guess: 'pokemon' | 'software') => {
         if (!questions.length || gameOver || !showQuestion) return;
