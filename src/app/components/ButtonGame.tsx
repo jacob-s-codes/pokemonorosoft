@@ -6,7 +6,7 @@ const companies = [
     "Azumo", "Sift", "Django", "Appstem", "Qualia",
     "Evisort", "Vention", "Nuro", "Turing", "Zinrelo",
     "Workato", "Nexrage", "Mongo", "Okta", "Twilio",
-    "Atlassian", "Ansys", "Fleetcor", "Niantic"
+    "Atlassian", "Ansys", "Fleetcor", "Niantic", "Shiny"
 ];
 
 export default function ButtonGame({ pokemonNames }: { pokemonNames: string[] }) {
